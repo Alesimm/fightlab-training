@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090A0C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FIGHTLAB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090A0C'/%3E%3Crect x='10' y='10' width='44' height='44' rx='12' fill='%23C8FF00'/%3E%3Cpath d='M35 16L19 35h12l-2 13 16-19H33l2-13z' fill='%23090A0C'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <title>FIGHTLAB — Guía de Entrenamiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       FIGHTLAB — Dark Minimalist Mobile-First Exercise & Routine Guide
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #090A0C;
+      --surface: #111317;
+      --surface-2: #171A20;
+      --surface-3: #1F232B;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F6F9;
+      --text-muted: #98A0B0;
+      --text-dim: #6C7484;
+      --accent: #C8FF00;
+      --accent-hover: #D6FF3D;
+      --accent-ink: #090A0C;
+      --accent-soft: rgba(200, 255, 0, 0.10);
+      --accent-ring: rgba(200, 255, 0, 0.34);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.10);
+      --warn-ring: rgba(245, 158, 11, 0.32);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.10);
+      --danger-ring: rgba(239, 68, 68, 0.34);
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --nav-h: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --sidebar-w: 224px;
+      accent-color: var(--accent);
+      scrollbar-color: #2E3440 var(--bg);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    :where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      padding: 24px 14px 20px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 56px;
+      padding: 0 16px;
+      background: rgba(9, 10, 12, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-header .brand {
+      padding: 0;
+    }
+
+    /* Main Content */
+    .main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 32px 110px;
+      min-width: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .view-anim {
+        animation: rise 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .eyebrow.muted {
+      color: var(--text-dim);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .sub {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-3);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 12px;
+    }
+
+    .btn-icon {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-ring);
+      color: #FCA5A5;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+      color: var(--accent);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-ring);
+      color: #FCD34D;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(200, 255, 0, 0.06) 0%, rgba(17, 19, 23, 1) 70%);
+      border: 1px solid var(--accent-ring);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    /* Week Strip */
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .day-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-height: 76px;
+      justify-content: center;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .day-chip:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .day-chip.is-today {
+      border-color: var(--accent);
+    }
+
+    .day-chip.is-planned {
+      background: var(--surface-2);
+    }
+
+    .day-chip.is-done {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+    }
+
+    .day-chip-abbr {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+
+    .day-chip.is-today .day-chip-abbr,
+    .day-chip.is-done .day-chip-abbr {
+      color: var(--accent);
+    }
+
+    .day-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .day-chip.is-planned .day-chip-dot {
+      background: var(--text);
+    }
+
+    .day-chip.is-done .day-chip-dot {
+      background: var(--accent);
+    }
+
+    .day-chip-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* Quick Cards Grid on Dashboard */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .quick-card:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Routine List */
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .day-row.is-empty {
+      border-style: dashed;
+      background: rgba(17, 19, 23, 0.5);
+    }
+
+    .day-row-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Workout Session View */
+    .session-bar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      margin: -36px -32px 22px;
+      padding: 14px 32px;
+      background: rgba(9, 10, 12, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: var(--r-pill);
+      background: var(--surface-3);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--r-pill);
+      transition: width 220ms ease;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-row.is-done {
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+    }
+
+    .check-row.is-done span {
+      text-decoration: line-through;
+      text-decoration-color: rgba(200, 255, 0, 0.6);
+    }
+
+    /* Exercise Guide Cards (Media-First!) */
+    .ex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      transition: border-color 140ms ease;
+    }
+
+    .ex-card.is-done {
+      border-color: var(--accent-ring);
+    }
+
+    .ex-card-grid {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .ex-media-col {
+      position: relative;
+      background: #060708;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+    }
+
+    .ex-media-col img,
+    .ex-media-col video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-badge {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(9, 10, 12, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .media-badge svg {
+      width: 12px;
+      height: 12px;
+      color: var(--accent);
+    }
+
+    .ex-info-col {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ex-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ex-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-ring);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .ex-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 6px 0 0;
+      line-height: 1.2;
+    }
+
+    .ex-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .spec span {
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .ex-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+
+    .ex-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .alert svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-ring);
+      color: #FDE68A;
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-ring);
+      color: #FECACA;
+    }
+
+    /* Library */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+
+    .lib-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .lib-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #060708;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lib-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lib-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .lib-body h2 {
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    .lib-body .sub {
+      margin: 0;
+      font-size: 12.5px;
+    }
+
+    /* Native Dialog — Full Exercise Sheet with Native HTML5 <video> */
+    dialog {
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      color: var(--text);
+      width: min(820px, calc(100vw - 20px));
+      max-height: min(92dvh, 920px);
+      overflow: auto;
+    }
+
+    dialog.is-fallback-open {
+      display: block;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 90;
+      margin: auto;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    dialog.dialog-sm {
+      width: min(440px, calc(100vw - 20px));
+    }
+
+    dialog.dialog-md {
+      width: min(560px, calc(100vw - 20px));
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(5, 6, 8, 0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-head {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 16px 20px;
+      background: rgba(17, 19, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dlg-head h1 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .dlg-body {
+      padding: 18px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dlg-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Native Video Player Box */
+    .player-shell {
+      background: #060708;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+
+    .player-shell video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060708;
+      object-fit: contain;
+    }
+
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .speed-btn {
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+
+    .speed-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .photo-card {
+      margin: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-card figcaption {
+      padding: 7px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 15px 16px;
+    }
+
+    .info-box h3 {
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .info-box ol,
+    .info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .variant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .variant-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .variant-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .variant-card.is-clickable:hover {
+      border-color: var(--accent-ring);
+    }
+
+    .variant-card strong {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .variant-card span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Compact Rest Timer Pill */
+    .timer-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      min-width: 248px;
+    }
+
+    .timer-fab.is-done {
+      border-color: var(--accent);
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+    }
+
+    .timer-val {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .timer-val.is-running {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--surface-2);
+      border: 1px solid var(--accent-ring);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Bottom Navigation (Mobile) */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(14, 16, 20, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0 12px;
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+
+    .mobile-nav .nav-btn {
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      padding: 4px;
+      border: 0;
+      background: transparent;
+    }
+
+    .mobile-nav .nav-btn[aria-current="page"] {
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .attribution {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* Mobile-First Responsive Overrides */
+    @media (max-width: 900px) {
+      .ex-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ex-media-col {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        aspect-ratio: 16 / 9;
+      }
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .day-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar {
+        display: none;
+      }
+      .mobile-header {
+        display: flex;
+      }
+      .mobile-nav {
+        display: block;
+      }
+      .main {
+        padding: 18px 16px calc(var(--nav-h) + var(--safe-bottom) + 92px);
+      }
+      .session-bar {
+        top: 56px;
+        margin: -18px -16px 18px;
+        padding: 12px 16px;
+      }
+      .hero-card {
+        padding: 20px;
+      }
+      .card {
+        padding: 18px;
+      }
+      .week-strip {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .day-chip {
+        min-width: 78px;
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+      }
+      .quick-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timer-fab {
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--nav-h) + var(--safe-bottom) + 10px);
+        min-width: 0;
+      }
+      dialog {
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 94dvh;
+        margin: auto 0 0;
+        border-radius: 20px 20px 0 0;
+        border-bottom: 0;
+      }
+      .dlg-head {
+        padding: 16px;
+      }
+      .dlg-body {
+        padding: 16px 16px calc(24px + var(--safe-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">FIGHTLAB</div>
+          <div class="brand-tag">Guía Técnica</div>
+        </div>
+      </div>
+
+      <nav aria-label="Secciones">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-nav="home" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              <span>Inicio</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="routine">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Rutina</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              <span>Ejercicios</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-foot">
+        0 MB de fotos o videos en tu PC.<br>Todo el contenido multimedia se reproduce desde la nube.
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div style="min-width:0;">
+      <header class="mobile-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="brand-name">FIGHTLAB</div>
+        </div>
+        <span class="pill" style="font-size:10px;">Guía Kickboxing</span>
+      </header>
+
+      <main id="main-content" class="main" tabindex="-1">
+        <!-- Respaldo estático visible si el visor (ej. Gmail) deshabilita JavaScript -->
+        <div class="alert alert-warn" style="margin-bottom:18px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>
+            <strong>¿Abriste esto dentro de Gmail?</strong> La vista previa de Gmail bloquea los botones, videos y filtros por seguridad.<br>
+            Toca el icono de <strong>Descargar</strong> arriba y abre el archivo <strong>index.html</strong> desde <strong>Archivos / Descargas</strong> con <strong>Chrome</strong> o <strong>Safari</strong> para usar todas las funciones.
+          </div>
+        </div>
+        <h1>FIGHTLAB — Rutina</h1>
+        <p class="sub">Resumen estático disponible incluso sin JavaScript:</p>
+        <section class="card" style="margin-top:16px;">
+          <p class="eyebrow">Martes · 65–75 min</p>
+          <h2>Piernas + Potencia + Core + Cardio Base</h2>
+          <ul style="margin:10px 0 0; padding-left:18px; color:var(--text-muted); font-size:13.5px;">
+            <li>1. Broad Jump / Box Jump — 4 × 4 · Descanso 90 s</li>
+            <li>2. Barbell Back Squat (o Goblet Squat) — 4 × 5–6 · RIR 2–3 · 2,5–3 min</li>
+            <li>3. Romanian Deadlift (RDL) — 3 × 6–8 · RIR 2–3 · 2 min</li>
+            <li>4. Bulgarian Split Squat — 3 × 6–8 / pierna · RIR 2 · 90 s</li>
+            <li>5. Standing Calf Raise — 3 × 10–12 · RIR 1–2 · 60 s</li>
+            <li>6. Cable Pallof Press — 3 × 10 / lado · Pausa 1 s · 60 s</li>
+            <li>7. Plank (RKC Plank) — 3 × 30–40 s · 45 s</li>
+            <li>Cardio final: Trote suave o caminata inclinada 15–20 min</li>
+          </ul>
+        </section>
+        <section class="card" style="margin-top:14px;">
+          <p class="eyebrow">Jueves · 60–70 min</p>
+          <h2>Tren Superior + Core</h2>
+          <ul style="margin:10px 0 0; padding-left:18px; color:var(--text-muted); font-size:13.5px;">
+            <li>1. Landmine Press — 4 × 5 / brazo · 90 s</li>
+            <li>2. Barbell Bench Press — 3 × 5 · RIR 2 · 2,5 min</li>
+            <li>3. Pull-Up — 4 × 6–8 · RIR 1–2 · 2 min</li>
+            <li>4. Chest-Supported Row / Pendlay Row — 3 × 8 · RIR 1–2 · 2 min</li>
+            <li>5. Dumbbell Incline Press — 2 × 8–10 · RIR 2 · 90 s</li>
+            <li>6. Superserie: Lateral Raise (3 × 12–15) + Face Pull (3 × 15) · 60 s</li>
+            <li>7. Hanging Leg Raise — 3 × 10–12 · RIR 1–2 · 60 s</li>
+            <li>8. Isometric Neck Holds — 2 × 15 s / dirección · 45 s (omitir si hay molestias cervicales)</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <ul>
+      <li>
+        <button type="button" class="nav-btn" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Inicio</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="nav-btn" data-nav="routine">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Rutina</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="nav-btn" data-nav="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>Ejercicios</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Compact Rest Timer -->
+  <aside class="timer-fab" id="timer-fab" aria-label="Temporizador de descanso">
+    <div class="progress-track" style="margin:0; height:3px; border-radius:0;">
+      <div class="progress-fill" id="timer-bar" style="width:0%;"></div>
+    </div>
+    <div class="timer-row">
+      <div style="display:flex; align-items:baseline; gap:8px;">
+        <span class="timer-val" id="timer-display">01:30</span>
+        <span style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em;" id="timer-lbl">Descanso</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-sm btn-primary" id="timer-toggle">Iniciar</button>
+        <button type="button" class="btn btn-sm btn-icon" id="timer-reset" aria-label="Reiniciar temporizador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- MODAL: Ficha Técnica con Video MP4 Integrado -->
+  <dialog id="exercise-dialog" closedby="any" aria-labelledby="ex-dlg-title">
+    <div class="dlg-head">
+      <div>
+        <div class="tag-row" id="ex-dlg-tags" style="margin-bottom:6px;"></div>
+        <h1 id="ex-dlg-title">Ejercicio</h1>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:2px;" id="ex-dlg-sub"></div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn btn-sm btn-icon" aria-label="Cerrar ficha">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="dlg-body" id="ex-dlg-body"></div>
+  </dialog>
+
+  <!-- MODAL: Planificar Sesión en Día Pendiente -->
+  <dialog id="plan-dialog" class="dialog-md" closedby="any" aria-labelledby="plan-dlg-title">
+    <form id="plan-form">
+      <div class="dlg-head">
+        <div>
+          <p class="eyebrow">Planificación</p>
+          <h1 id="plan-dlg-title">Planificar sesión</h1>
+        </div>
+        <button type="button" class="btn btn-sm btn-icon" data-close="plan-dialog" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <input type="hidden" id="plan-day-key">
+        <div class="field">
+          <label for="plan-type">Tipo</label>
+          <select id="plan-type" class="select">
+            <option value="Kickboxing">Kickboxing</option>
+            <option value="Sparring">Sparring</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Recuperación">Recuperación</option>
+            <option value="Fuerza">Fuerza</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan-name">Nombre</label>
+          <input id="plan-name" class="input" type="text" placeholder="Ej. Kickboxing técnico + saco" required>
+        </div>
+        <div class="field">
+          <label for="plan-goal">Objetivo</label>
+          <input id="plan-goal" class="input" type="text" placeholder="Ej. Desplazamientos, guardia y ritmo">
+        </div>
+        <div class="field">
+          <label for="plan-duration">Duración estimada</label>
+          <input id="plan-duration" class="input" type="text" value="60 min">
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" data-close="plan-dialog">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: Confirmación -->
+  <dialog id="confirm-dialog" class="dialog-sm" closedby="closerequest" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dlg-head">
+        <h1 id="confirm-title">Confirmar</h1>
+      </div>
+      <div class="dlg-body">
+        <p id="confirm-msg" style="margin:0; font-size:14px; color:var(--text-muted);"></p>
+      </div>
+      <div class="dlg-foot">
+        <button type="submit" value="cancel" class="btn" autofocus>Cancelar</button>
+        <button type="submit" value="confirm" class="btn btn-danger">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ======================================================================
+         1. ICONOS SVG
+         ====================================================================== */
+      const I = {
+        play: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+        clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+        layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        arrowR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+        arrowL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>`,
+        info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>`,
+        alert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+        plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+        trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+        timer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>`,
+        photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
+      };
+
+      /* ======================================================================
+         2. URLs REMOTAS (0 MB en tu PC)
+            - Videos MP4 3D nativos: MoveKit previews (HTTP 200 verificado)
+            - Fotos reales de referencia: free-exercise-db raw GitHub
+         ====================================================================== */
+      const mkVideo = (slug) => ({
+        mp4: `https://previews.movekit.com/exercises/${slug}/video.mp4`,
+        poster: `https://previews.movekit.com/exercises/${slug}/poster-thumb.webp`,
+        source: "MoveKit 3D"
+      });
+      const dbImg = (id, frame = 0) =>
+        `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/${id}/${frame}.jpg`;
+
+      /* ======================================================================
+         3. CATÁLOGO TÉCNICO DE EJERCICIOS Y VARIANTES
+         ====================================================================== */
+      const EXERCISES = [
+        {
+          id: "broad-jump",
+          nameEn: "Broad Jump",
+          nameEs: "Salto horizontal sin carrera",
+          group: "Piernas",
+          category: "Potencia",
+          pattern: "Triple extensión horizontal",
+          video: mkVideo("broad-jump"),
+          photos: [
+            { src: dbImg("Standing_Long_Jump", 0), label: "Carga inicial" },
+            { src: dbImg("Standing_Long_Jump", 1), label: "Proyección horizontal" }
+          ],
+          execution: {
+            start: "Pies al ancho de hombros, core firme, mirada al frente.",
+            steps: [
+              "Flexiona ligeramente caderas y rodillas llevando los brazos hacia atrás.",
+              "Extiende simultáneamente cadera, rodilla y tobillo proyectándote hacia delante.",
+              "Lanza los brazos con fuerza al frente y arriba para acompañar el impulso.",
+              "Aterriza con toda la planta amortiguando con caderas y rodillas.",
+              "Reinicia por completo cada salto sin rebotes."
+            ],
+            breathing: "Inhala al cargar; exhala con fuerza en el despegue.",
+            mistakes: ["Saltar demasiado alto en vez de lejos.", "Encadenar rebotes acumulando fatiga.", "Dejar caer las rodillas hacia dentro."],
+            cues: ["Empuja el suelo hacia atrás para salir hacia delante.", "Aterriza silencioso."]
+          },
+          muscles: { primary: ["Glúteo mayor", "Cuádriceps", "Isquiotibiales"], secondary: ["Gemelos", "Sóleo", "Core"] },
+          kickboxing: "Desarrolla potencia horizontal y tasa de desarrollo de fuerza (RFD), ayudando a entrar y salir explosivamente de distancia de golpeo.",
+          variants: [
+            { id: "box-jump", name: "Box Jump", diff: "Proyección vertical al cajón con menor impacto de aterrizaje." },
+            { name: "Broad Jump con pausa (stick)", diff: "Obliga a estabilizar 2 s al aterrizar para mejorar el control excéntrico." }
+          ]
+        },
+        {
+          id: "box-jump",
+          nameEn: "Box Jump",
+          nameEs: "Salto al cajón",
+          group: "Piernas",
+          category: "Potencia",
+          pattern: "Triple extensión vertical",
+          video: mkVideo("box-jump"),
+          photos: [
+            { src: dbImg("Front_Box_Jump", 0), label: "Preparación" },
+            { src: dbImg("Front_Box_Jump", 1), label: "Aterrizaje en cajón" }
+          ],
+          execution: {
+            start: "De pie a 30–50 cm del cajón, pies al ancho de hombros.",
+            steps: [
+              "Haz una bisagra rápida de cadera llevando brazos atrás.",
+              "Extiende cadera, rodillas y tobillos con máxima intención hacia arriba.",
+              "Aterriza suave con ambos pies completos sobre el cajón.",
+              "Extiende la cadera arriba y baja caminando un pie a la vez."
+            ],
+            breathing: "Inhala al cargar; exhala en el impulso vertical.",
+            mistakes: ["Saltar hacia atrás desde el cajón.", "Elegir un cajón demasiado alto.", "Rebotar en el suelo entre saltos."],
+            cues: ["Aterriza suave, casi sin hacer ruido.", "Baja siempre paso a paso."]
+          },
+          muscles: { primary: ["Cuádriceps", "Glúteo mayor", "Isquiotibiales"], secondary: ["Gemelos", "Core"] },
+          kickboxing: "Potencia vertical explosiva con bajo estrés excéntrico de aterrizaje, ideal para proteger rodillas y tendones durante el ciclo de sparring.",
+          variants: [
+            { id: "broad-jump", name: "Broad Jump", diff: "Proyección horizontal orientada al desplazamiento en el ring." },
+            { name: "Seated Box Jump", diff: "Elimina el contramovimiento para aislar la fuerza de arranque puro." }
+          ]
+        },
+        {
+          id: "barbell-back-squat",
+          nameEn: "Barbell Back Squat",
+          nameEs: "Sentadilla trasera con barra",
+          group: "Piernas",
+          category: "Fuerza",
+          pattern: "Dominante de rodilla bilateral",
+          video: mkVideo("barbell-squat"),
+          photos: [
+            { src: dbImg("Barbell_Squat", 0), label: "Inicio / Descenso" },
+            { src: dbImg("Barbell_Squat", 1), label: "Profundidad" }
+          ],
+          execution: {
+            start: "Barra firme sobre trapecios o deltoides posterior, pies al ancho de hombros con puntas 15–30° hacia fuera.",
+            steps: [
+              "Toma aire profundo y compacta el tronco 360°.",
+              "Desciende controlado en 2–3 segundos flexionando rodillas y caderas.",
+              "Mantén el peso en todo el pie (trípode).",
+              "Sube explosivo desde el paralelo o más abajo con columna neutra."
+            ],
+            breathing: "Inhala y bloquea antes de bajar; exhala al superar el punto crítico.",
+            mistakes: ["Bajar demasiado rápido sin control.", "Colapsar rodillas hacia dentro.", "Subir la cadera antes que el pecho."],
+            cues: ["2–3 segundos bajando, subida explosiva.", "Rodillas alineadas con las puntas."]
+          },
+          muscles: { primary: ["Cuádriceps", "Glúteo mayor", "Aductores"], secondary: ["Isquiotibiales", "Erectores", "Core"] },
+          kickboxing: "Fuerza máxima bilateral del tren inferior que eleva el techo de producción de fuerza para apoyos, pivotes y potencia general.",
+          variants: [
+            { id: "goblet-squat", name: "Goblet Squat (alternativa semana 1)", diff: "Carga frontal más amigable si hay rigidez o adaptación inicial." },
+            { name: "Front Squat", diff: "Torso más vertical y mayor demanda en cuádriceps y core torácico." },
+            { name: "Pause Squat (2 s)", diff: "Elimina el rebote inferior para fortalecer el punto más débil." }
+          ]
+        },
+        {
+          id: "goblet-squat",
+          nameEn: "Goblet Squat",
+          nameEs: "Sentadilla goblet",
+          group: "Piernas",
+          category: "Fuerza",
+          pattern: "Dominante de rodilla con carga anterior",
+          video: mkVideo("dumbbell-goblet-squat"),
+          photos: [
+            { src: dbImg("Goblet_Squat", 0), label: "Posición inicial" },
+            { src: dbImg("Goblet_Squat", 1), label: "Profundidad" }
+          ],
+          execution: {
+            start: "Mancuerna o kettlebell pegada al esternón con codos apuntando abajo.",
+            steps: [
+              "Pies algo más anchos que hombros, puntas ligeramente abiertas.",
+              "Desciende 2–3 segundos sentándote entre las piernas.",
+              "Mantén el pecho erguido y empuja con todo el pie para subir."
+            ],
+            breathing: "Inhala al bajar; exhala arriba.",
+            mistakes: ["Separar la carga del pecho.", "Despegar talones del suelo."],
+            cues: ["Alternativa recomendada si existe rigidez en la primera semana."]
+          },
+          muscles: { primary: ["Cuádriceps", "Glúteo mayor"], secondary: ["Aductores", "Core anterior", "Espalda alta"] },
+          kickboxing: "Fomenta movilidad activa de cadera y tobillo con fuerza vertical limpia y mínima fatiga axial.",
+          variants: [
+            { id: "barbell-back-squat", name: "Barbell Back Squat", diff: "Permite cargas mucho mayores una vez dominada la movilidad." },
+            { name: "Heel-Elevated Goblet Squat", diff: "Elevando talones se enfatiza el recorrido de cuádriceps." }
+          ]
+        },
+        {
+          id: "romanian-deadlift",
+          nameEn: "Romanian Deadlift (RDL)",
+          nameEs: "Peso muerto rumano",
+          group: "Piernas",
+          category: "Fuerza",
+          pattern: "Bisagra de cadera bilateral",
+          video: mkVideo("barbell-romanian-deadlift"),
+          photos: [
+            { src: dbImg("Romanian_Deadlift", 0), label: "Inicio erguido" },
+            { src: dbImg("Romanian_Deadlift", 1), label: "Final de bisagra" }
+          ],
+          execution: {
+            start: "Barra en las manos al ancho de hombros, pies al ancho de cadera, ligera flexión fija de rodillas.",
+            steps: [
+              "Activa dorsales manteniendo la barra rozando muslos y espinillas.",
+              "Empuja las caderas atrás en línea horizontal.",
+              "Detente cuando la cadera deje de retroceder (estiramiento claro de isquios).",
+              "Extiende la cadera apretando glúteos para volver arriba."
+            ],
+            breathing: "Inhala y compacta arriba; exhala al extender la cadera.",
+            mistakes: ["Doblar demasiado las rodillas (hacerlo sentadilla).", "Alejar la barra del cuerpo.", "Redondear la lumbar."],
+            cues: ["Cuando la cadera deja de ir atrás, el descenso termina."]
+          },
+          muscles: { primary: ["Isquiotibiales", "Glúteo mayor"], secondary: ["Erectores", "Dorsal ancho", "Antebrazos"] },
+          kickboxing: "Fortalece la cadena posterior, clave para la extensión de cadera, la desaceleración al patear y el soporte lumbar.",
+          variants: [
+            { name: "Dumbbell RDL", diff: "Mayor libertad de trayectoria para las manos y hombros." },
+            { name: "B-Stance RDL", diff: "Trabajo casi unilateral con estabilidad extra del pie retrasado." }
+          ]
+        },
+        {
+          id: "bulgarian-split-squat",
+          nameEn: "Bulgarian Split Squat",
+          nameEs: "Sentadilla búlgara",
+          group: "Piernas",
+          category: "Unilateral",
+          pattern: "Dominante de rodilla/cadera unilateral",
+          video: mkVideo("dumbbell-bulgarian-split-squat"),
+          photos: [
+            { src: dbImg("Split_Squat_with_Dumbbells", 0), label: "Posición inicial" },
+            { src: dbImg("Split_Squat_with_Dumbbells", 1), label: "Descenso unilateral" }
+          ],
+          execution: {
+            start: "Empeine trasero sobre banco, pie delantero firme a una zancada cómoda en línea de vías de tren.",
+            steps: [
+              "Mantén la pelvis nivelada y ligera inclinación natural del tronco.",
+              "Desciende llevando la rodilla trasera hacia el suelo.",
+              "Alinea la rodilla delantera con el segundo dedo del pie.",
+              "Empuja fuerte con toda la planta del pie delantero para subir."
+            ],
+            breathing: "Inhala al bajar; exhala al empujar.",
+            mistakes: ["Pies en la misma línea (pérdida de equilibrio).", "Impulsarse en exceso con el pie trasero."],
+            cues: ["Vías de tren, no cuerda floja.", "Toda la intención en la pierna delantera."]
+          },
+          muscles: { primary: ["Cuádriceps", "Glúteo mayor"], secondary: ["Glúteo medio", "Aductores", "Core"] },
+          kickboxing: "Desarrolla fuerza unilateral, equilibrio y estabilidad de cadera — transferible al apoyo asimétrico de las patadas y desplazamientos.",
+          variants: [
+            { name: "Torso vertical (énfasis cuádriceps)", diff: "Zancada ligeramente más corta y rodilla adelantada." },
+            { name: "Torso inclinado (énfasis glúteo)", diff: "Zancada algo más larga y mayor flexión de cadera." },
+            { name: "Contralateral (1 mancuerna)", diff: "Aumenta la demanda de estabilidad pélvica y oblicuos." }
+          ]
+        },
+        {
+          id: "standing-calf-raise",
+          nameEn: "Standing Calf Raise",
+          nameEs: "Elevación de gemelos de pie",
+          group: "Piernas",
+          category: "Hipertrofia",
+          pattern: "Flexión plantar con rodilla extendida",
+          video: mkVideo("standing-calf-raise-machine"),
+          photos: [
+            { src: dbImg("Standing_Calf_Raises", 0), label: "Estiramiento" },
+            { src: dbImg("Standing_Calf_Raises", 1), label: "Contracción" }
+          ],
+          observation: "La rutina original pide «pausa de un segundo en la posición indicada». Conviene definir si será abajo (estiramiento, eliminando el rebote del tendón) o arriba (pico de contracción).",
+          execution: {
+            start: "Antepie firme sobre escalón o plataforma, rodillas casi extendidas.",
+            steps: [
+              "Desciende talones lento hasta estiramiento completo.",
+              "Realiza la pausa estricta de 1 segundo sin rebotar.",
+              "Eleva los talones empujando sobre la base del dedo gordo."
+            ],
+            breathing: "Inhala al bajar; exhala al subir.",
+            mistakes: ["Rebotar rápido con la elasticidad del tendón.", "Doblar las rodillas para impulsarse."],
+            cues: ["Controla cada centímetro del recorrido."]
+          },
+          muscles: { primary: ["Gastrocnemio"], secondary: ["Sóleo", "Estabilizadores del tobillo"] },
+          kickboxing: "Refuerza la tolerancia del complejo gemelo-sóleo para sostener el apoyo activo sobre la bola del pie y el pivote al patear.",
+          variants: [
+            { name: "Single-Leg Calf Raise", diff: "Corrige asimetrías entre pierna izquierda y derecha." },
+            { name: "Seated Calf Raise", diff: "Con rodilla flexionada enfatiza más el sóleo." }
+          ]
+        },
+        {
+          id: "cable-pallof-press",
+          nameEn: "Cable Pallof Press",
+          nameEs: "Press Pallof en polea",
+          group: "Core",
+          category: "Estabilidad",
+          pattern: "Antirotación de core",
+          video: mkVideo("cable-pallof-press"),
+          photos: [
+            { src: dbImg("Pallof_Press", 0), label: "Carga en el pecho" },
+            { src: dbImg("Pallof_Press", 1), label: "Extensión con pausa" }
+          ],
+          execution: {
+            start: "De lado a una polea a la altura del pecho, paso lateral para crear tensión, agarre pegado al esternón.",
+            steps: [
+              "Aprieta glúteos y abdomen manteniendo hombros y caderas alineados al frente.",
+              "Empuja el agarre recto al frente hasta extender ambos brazos.",
+              "Mantén una pausa estricta de 1 segundo resistiendo la rotación.",
+              "Regresa despacio al pecho y repite hacia el otro lado."
+            ],
+            breathing: "Respiración controlada sin perder la rigidez abdominal.",
+            mistakes: ["Dejar que el tronco gire hacia la polea.", "Elevar los hombros.", "Hacer la pausa demasiado breve."],
+            cues: ["Las manos salen como sobre un riel recto."]
+          },
+          muscles: { primary: ["Oblicuos", "Transverso abdominal"], secondary: ["Recto abdominal", "Glúteo medio"] },
+          kickboxing: "Entrena la estabilidad antirotacional del tronco frente a fuerzas laterales para frenar giros no deseados y sostener tensión central.",
+          variants: [
+            { name: "Half-Kneeling Pallof Press", diff: "Rodilla en suelo para exigir más estabilidad de cadera." },
+            { name: "Pallof Press con banda", diff: "Ideal para hacer en el gimnasio de kickboxing sin poleas." }
+          ]
+        },
+        {
+          id: "rkc-plank",
+          nameEn: "Plank (RKC Plank)",
+          nameEs: "Plancha frontal de máxima tensión",
+          group: "Core",
+          category: "Estabilidad",
+          pattern: "Isometría antiextensión",
+          video: mkVideo("rkc-plank"),
+          photos: [
+            { src: dbImg("Plank", 0), label: "Alineación" },
+            { src: dbImg("Plank", 1), label: "Tensión máxima" }
+          ],
+          execution: {
+            start: "Antebrazos apoyados, codos bajo o algo delante de los hombros, puños cerrados.",
+            steps: [
+              "Realiza una ligera retroversión pélvica ocultando el coxis.",
+              "Contrae glúteos y cuádriceps al máximo.",
+              "Tira mentalmente de los codos hacia los pies y viceversa sin moverlos.",
+              "Sostén 30–40 s con máxima calidad de tensión."
+            ],
+            breathing: "Respiraciones cortas manteniendo la faja abdominal dura.",
+            mistakes: ["Colgarse de la espalda baja.", "Subir la cadera en pico.", "Contener el aire."],
+            cues: ["Es una contracción activa, no aguantar pasivamente."]
+          },
+          muscles: { primary: ["Recto abdominal", "Transverso"], secondary: ["Oblicuos", "Glúteos", "Cuádriceps", "Serrato"] },
+          kickboxing: "Desarrolla una zona media compacta bajo tensión intensa para mantener la postura durante el combate y el trabajo de saco.",
+          variants: [
+            { name: "Plancha frontal estándar", diff: "Menor irradiación si estás aprendiendo la retroversión pélvica." },
+            { name: "Body Saw (con deslizadores)", diff: "Progresión dinámica que aumenta la palanca antiextensión." }
+          ]
+        },
+        {
+          id: "landmine-press",
+          nameEn: "Landmine Press",
+          nameEs: "Press unilateral en landmine",
+          group: "Hombros",
+          category: "Potencia",
+          pattern: "Empuje diagonal unilateral",
+          video: mkVideo("single-arm-landmine-press"),
+          photos: [
+            { src: dbImg("Single-Arm_Linear_Jammer", 0), label: "Inicio en hombro" },
+            { src: dbImg("Single-Arm_Linear_Jammer", 1), label: "Empuje diagonal" }
+          ],
+          execution: {
+            start: "Postura atlética frente al extremo de la barra anclada, agarre neutro junto al hombro.",
+            steps: [
+              "Activa core y glúteos para evitar inclinarte o arquear la lumbar.",
+              "Empuja en diagonal a máxima velocidad manteniendo técnica limpia.",
+              "Permite alcance escapular controlado al final y regresa con control."
+            ],
+            breathing: "Inhala antes del empuje; exhala rápido al extender.",
+            mistakes: ["Arquear la espalda baja.", "Usar demasiado peso y perder velocidad."],
+            cues: ["Velocidad explosiva, tronco inmóvil."]
+          },
+          muscles: { primary: ["Deltoides anterior", "Pectoral superior"], secondary: ["Tríceps", "Serrato anterior", "Oblicuos"] },
+          kickboxing: "Combina fuerza rápida de empuje diagonal por brazo con buena libertad escapular y menor estrés de hombro que un press vertical puro.",
+          variants: [
+            { name: "Half-Kneeling Landmine Press", diff: "Elimina ayuda de piernas y aumenta la exigencia de core." },
+            { name: "Staggered Stance Explosivo", diff: "Postura escalonada tipo guardia para mayor transferencia atlética." }
+          ]
+        },
+        {
+          id: "barbell-bench-press",
+          nameEn: "Barbell Bench Press",
+          nameEs: "Press de banca con barra",
+          group: "Pecho",
+          category: "Fuerza",
+          pattern: "Empuje horizontal bilateral",
+          video: mkVideo("barbell-bench-press"),
+          photos: [
+            { src: dbImg("Barbell_Bench_Press_-_Medium_Grip", 0), label: "Descenso al pecho" },
+            { src: dbImg("Barbell_Bench_Press_-_Medium_Grip", 1), label: "Bloqueo superior" }
+          ],
+          execution: {
+            start: "Ojos bajo la barra, pies firmes, escápulas retraídas y deprimidas.",
+            steps: [
+              "Saca la barra sobre los hombros con agarre medio.",
+              "Desciende controlado al esternón con codos a ~45–60°.",
+              "Toca suave sin rebotar y empuja hacia arriba y ligeramente atrás."
+            ],
+            breathing: "Inhala arriba y mantén firmeza; exhala tras superar el punto difícil.",
+            mistakes: ["Rebotar en el pecho.", "Abrir codos a 90°.", "Despegar glúteos."],
+            cues: ["Empuja el cuerpo contra el banco mientras subes la barra."]
+          },
+          muscles: { primary: ["Pectoral mayor"], secondary: ["Deltoides anterior", "Tríceps"] },
+          kickboxing: "Base sólida de fuerza horizontal del tren superior con volumen controlado (3×5, RIR 2) para llegar fresco al sparring del viernes.",
+          variants: [
+            { name: "Dumbbell Bench Press", diff: "Mayor rango articular y equilibrio individual por brazo." },
+            { name: "Close-Grip Bench Press", diff: "Mayor énfasis en tríceps y menor abertura de hombro." }
+          ]
+        },
+        {
+          id: "pull-up",
+          nameEn: "Pull-Up",
+          nameEs: "Dominadas estrictas",
+          group: "Espalda",
+          category: "Fuerza",
+          pattern: "Tracción vertical bilateral",
+          video: mkVideo("pull-ups"),
+          photos: [
+            { src: dbImg("Pullups", 0), label: "Suspensión inicial" },
+            { src: dbImg("Pullups", 1), label: "Tracción superior" }
+          ],
+          execution: {
+            start: "Colgado con agarre prono algo más ancho que hombros, cuerpo quieto y core activo.",
+            steps: [
+              "Deprime escápulas alejando hombros de las orejas.",
+              "Tracciona llevando codos hacia las costillas hasta pasar la barbilla.",
+              "Desciende controlado hasta extensión casi completa."
+            ],
+            breathing: "Exhala al subir; inhala durante la bajada.",
+            mistakes: ["Recorrido incompleto.", "Balancearse (kipping).", "Adelantar el cuello."],
+            cues: ["Lleva el pecho hacia la barra, codos a los bolsillos."]
+          },
+          muscles: { primary: ["Dorsal ancho", "Redondo mayor"], secondary: ["Bíceps", "Romboides", "Trapecio medio/bajo", "Core"] },
+          kickboxing: "Equilibra el volumen de empuje de golpes y refuerza la fuerza relativa de tracción y agarre para situaciones de clinch.",
+          variants: [
+            { name: "Chin-Up (agarre supino)", diff: "Mayor asistencia del bíceps y ligeramente más fácil." },
+            { name: "Neutral-Grip Pull-Up", diff: "Posición muy cómoda para hombros y muñecas." }
+          ]
+        },
+        {
+          id: "chest-supported-row",
+          nameEn: "Chest-Supported Row",
+          nameEs: "Remo con apoyo de pecho",
+          group: "Espalda",
+          category: "Hipertrofia",
+          pattern: "Tracción horizontal con soporte",
+          video: mkVideo("chest-supported-dumbbell-row"),
+          photos: [
+            { src: dbImg("Dumbbell_Incline_Row", 0), label: "Estiramiento" },
+            { src: dbImg("Dumbbell_Incline_Row", 1), label: "Contracción" }
+          ],
+          execution: {
+            start: "Pecho apoyado en banco inclinado (~30–45°), brazos extendidos hacia abajo.",
+            steps: [
+              "Deja estirar ligeramente las escápulas abajo.",
+              "Tira de los codos hacia atrás retrayendo escápulas.",
+              "Pausa breve arriba y baja controlado."
+            ],
+            breathing: "Exhala al traccionar; inhala al bajar.",
+            mistakes: ["Despegar el pecho del banco.", "Encoger trapecio superior."],
+            cues: ["Mínima fatiga lumbar antes del sparring del viernes."]
+          },
+          muscles: { primary: ["Romboides", "Trapecio medio", "Deltoides posterior"], secondary: ["Dorsal ancho", "Bíceps"] },
+          kickboxing: "Fortalece la espalda alta y musculatura posterior del hombro casi sin desgaste lumbar.",
+          variants: [
+            { id: "pendlay-row", name: "Pendlay Row", diff: "Mayor demanda explosiva y de cadena posterior desde el suelo." },
+            { name: "T-Bar Chest-Supported Row", diff: "Permite cargar más peso con gran estabilidad torácica." }
+          ]
+        },
+        {
+          id: "pendlay-row",
+          nameEn: "Pendlay Row",
+          nameEs: "Remo Pendlay desde el suelo",
+          group: "Espalda",
+          category: "Fuerza",
+          pattern: "Tracción horizontal explosiva",
+          video: mkVideo("pendlay-row"),
+          photos: [],
+          execution: {
+            start: "Torso casi paralelo al suelo (~90°), barra reposando completamente muerta en el suelo.",
+            steps: [
+              "Compacta abdomen y dorsales antes de tirar.",
+              "Tira explosivo llevando la barra hacia el esternón sin levantar el torso.",
+              "Baja controlado hasta apoyar la barra en el suelo y reinicia cada repetición."
+            ],
+            breathing: "Inhala y compacta abajo; exhala al traccionar.",
+            mistakes: ["Erguir el torso usando impulso.", "No apoyar la barra en el suelo entre reps.", "Redondear la lumbar."],
+            cues: ["Cada repetición arranca limpia desde parada muerta."]
+          },
+          muscles: { primary: ["Dorsal ancho", "Romboides", "Trapecio medio"], secondary: ["Deltoides posterior", "Erectores", "Bíceps"] },
+          kickboxing: "Desarrolla tirón horizontal explosivo y estabilidad isométrica de la cadena posterior.",
+          variants: [
+            { id: "chest-supported-row", name: "Chest-Supported Row", diff: "Menor fatiga lumbar, ideal si llegas cargado al sparring." },
+            { name: "Helms Row (mancuernas)", diff: "Apoyo de pecho similar al Pendlay pero con mancuernas." }
+          ]
+        },
+        {
+          id: "dumbbell-incline-press",
+          nameEn: "Dumbbell Incline Press",
+          nameEs: "Press inclinado con mancuernas",
+          group: "Pecho",
+          category: "Hipertrofia",
+          pattern: "Empuje inclinado bilateral",
+          video: mkVideo("dumbbell-incline-bench-press"),
+          photos: [
+            { src: dbImg("Incline_Dumbbell_Press", 0), label: "Bloqueo superior" },
+            { src: dbImg("Incline_Dumbbell_Press", 1), label: "Descenso controlado" }
+          ],
+          execution: {
+            start: "Banco a ~30°, pies firmes, escápulas atrás.",
+            steps: [
+              "Baja controlado con codos a ~45° hasta estiramiento cómodo del pectoral superior.",
+              "Empuja arriba con leve arco convergente sin chocar las mancuernas."
+            ],
+            breathing: "Inhala al bajar; exhala al subir.",
+            mistakes: ["Poner el banco a 45–60° (demasiado hombro).", "Rebotar abajo."],
+            cues: ["30° es el ángulo ideal para pectoral superior."]
+          },
+          muscles: { primary: ["Pectoral superior"], secondary: ["Deltoides anterior", "Tríceps"] },
+          kickboxing: "Hipertrofia complementaria de pectoral superior con bajo volumen para controlar fatiga.",
+          variants: [
+            { name: "Neutral-Grip Incline Press", diff: "Palmas enfrentadas, más amable si molesta el hombro." },
+            { name: "Alternating Incline Press", diff: "Mayor trabajo de estabilidad por lado." }
+          ]
+        },
+        {
+          id: "dumbbell-lateral-raise",
+          nameEn: "Dumbbell Lateral Raise",
+          nameEs: "Elevaciones laterales",
+          group: "Hombros",
+          category: "Hipertrofia",
+          pattern: "Abducción de hombro",
+          video: mkVideo("dumbbell-lateral-raise"),
+          photos: [
+            { src: dbImg("Side_Lateral_Raise", 0), label: "Inicio" },
+            { src: dbImg("Side_Lateral_Raise", 1), label: "Elevación" }
+          ],
+          execution: {
+            start: "De pie, leve inclinación frontal (~10°), codos suavemente flexionados.",
+            steps: [
+              "Eleva los brazos en plano escapular (~20–30° al frente).",
+              "Piensa en alejar las mancuernas hacia las paredes laterales hasta 90°.",
+              "Baja despacio en 2 segundos manteniendo tensión."
+            ],
+            breathing: "Exhala al subir; inhala al bajar.",
+            mistakes: ["Balancear la cadera.", "Encoger los trapecios.", "Rotar el pulgar hacia abajo."],
+            cues: ["Empuja lejos hacia los lados, cero impulso."]
+          },
+          muscles: { primary: ["Deltoides lateral"], secondary: ["Deltoides anterior", "Trapecio superior"] },
+          kickboxing: "Refuerza la resistencia del deltoides lateral para sostener la guardia elevada ronda tras ronda.",
+          variants: [
+            { name: "Cable Lateral Raise", diff: "Tensión más constante desde el inicio del movimiento." },
+            { name: "Seated Lateral Raise", diff: "Elimina por completo el impulso de las piernas." }
+          ]
+        },
+        {
+          id: "face-pull",
+          nameEn: "Face Pull",
+          nameEs: "Tirón a la cara en polea",
+          group: "Hombros",
+          category: "Hipertrofia",
+          pattern: "Tracción horizontal + rotación externa",
+          video: mkVideo("machine-face-pulls"),
+          photos: [
+            { src: dbImg("Face_Pull", 0), label: "Inicio" },
+            { src: dbImg("Face_Pull", 1), label: "Rotación externa" }
+          ],
+          execution: {
+            start: "Polea alta con cuerda, agarre neutro con pulgares atrás.",
+            steps: [
+              "Tira de la cuerda hacia ambos lados de la frente/ojos.",
+              "Rota externamente los hombros para que las manos queden atrás de los codos.",
+              "Sostén 1 s y regresa controlado."
+            ],
+            breathing: "Exhala al tirar; inhala al volver.",
+            mistakes: ["Usar demasiado peso e inclinarse atrás.", "Omitir la rotación externa."],
+            cues: ["Lidera con las manos atrás, no con los codos."]
+          },
+          muscles: { primary: ["Deltoides posterior", "Manguito rotador externo"], secondary: ["Trapecio medio/bajo", "Romboides"] },
+          kickboxing: "Compensa la rotación interna constante de los golpes y la guardia cerrada, protegiendo la salud escapular.",
+          variants: [
+            { name: "Band Face Pull", diff: "Fácil de incluir como activación previa al sparring." },
+            { name: "Seated Rope Face Pull", diff: "Aísla aún más la tracción evitando impulso corporal." }
+          ]
+        },
+        {
+          id: "hanging-leg-raise",
+          nameEn: "Hanging Leg Raise",
+          nameEs: "Elevación de piernas colgado",
+          group: "Core",
+          category: "Estabilidad",
+          pattern: "Flexión de columna y cadera",
+          video: mkVideo("hanging-leg-raise"),
+          photos: [
+            { src: dbImg("Hanging_Leg_Raise", 0), label: "Suspensión" },
+            { src: dbImg("Hanging_Leg_Raise", 1), label: "Enrollado pélvico" }
+          ],
+          execution: {
+            start: "Colgado de barra, cuerpo quieto y hombros activos.",
+            steps: [
+              "Detén cualquier balanceo antes de iniciar.",
+              "Eleva las piernas enrollando la pelvis hacia el pecho.",
+              "Pausa breve arriba y baja en 2 s sin balancearte."
+            ],
+            breathing: "Exhala al subir; inhala al bajar.",
+            mistakes: ["Balancearse con impulso.", "Subir solo piernas sin enrollar la pelvis."],
+            cues: ["Si el cuerpo oscila, frena y reinicia."]
+          },
+          muscles: { primary: ["Recto abdominal"], secondary: ["Oblicuos", "Flexores de cadera", "Antebrazos"] },
+          kickboxing: "Fuerza dinámica del core anterior y resistencia de agarre.",
+          variants: [
+            { name: "Hanging Knee Raise", diff: "Más accesible para dominar el enrollado pélvico sin balanceo." },
+            { name: "Captain's Chair Raise", diff: "Soporte en codos para enfocarse solo en abdomen sin fatigar agarre." }
+          ]
+        },
+        {
+          id: "isometric-neck-holds",
+          nameEn: "Isometric Neck Holds",
+          nameEs: "Isométricos cervicales (4 direcciones)",
+          group: "Cuello",
+          category: "Isometría",
+          pattern: "Isometría cervical multidireccional",
+          video: null,
+          photos: [
+            { src: dbImg("Isometric_Neck_Exercise_-_Front_And_Back", 0), label: "Frente (flexión)" },
+            { src: dbImg("Isometric_Neck_Exercise_-_Front_And_Back", 1), label: "Atrás (extensión)" },
+            { src: dbImg("Isometric_Neck_Exercise_-_Sides", 0), label: "Lateral derecha" },
+            { src: dbImg("Isometric_Neck_Exercise_-_Sides", 1), label: "Lateral izquierda" }
+          ],
+          safety: "Omitir si hay molestias cervicales. No utilizar como protección contra conmociones ni sustituir medidas de seguridad en deportes de contacto.",
+          execution: {
+            start: "De pie o sentado, columna erguida, cabeza en posición neutra.",
+            steps: [
+              "Aplica presión suave y progresiva con las manos en frente, atrás, derecha e izquierda.",
+              "Resiste con el cuello para que no exista movimiento.",
+              "Mantén tensión moderada (sin dolor) durante 15 s y libera despacio."
+            ],
+            breathing: "Respiración continua y tranquila durante todo el bloqueo.",
+            mistakes: ["Empujar demasiado fuerte generando dolor.", "Adelantar la cabeza.", "Contener el aire."],
+            cues: ["Tensión progresiva y cero dolor."]
+          },
+          muscles: { primary: ["Esternocleidomastoideo", "Esplenio", "Escalenos"], secondary: ["Trapecio superior", "Estabilizadores cervicales profundos"] },
+          kickboxing: "Acondicionamiento isométrico general del cuello bajo carga moderada (sin sustituir defensa, guardia ni equipo).",
+          variants: [
+            { name: "Chin Tuck (retracción cervical)", diff: "Variante de activación muy suave para días de rigidez." }
+          ]
+        }
+      ];
+
+      /* ======================================================================
+         4. RUTINA INICIAL EXACTA (Martes y Jueves; resto pendiente)
+         ====================================================================== */
+      const DAYS = [
+        { key: "lunes", label: "Lunes", abbr: "LUN", jsDay: 1 },
+        { key: "martes", label: "Martes", abbr: "MAR", jsDay: 2 },
+        { key: "miercoles", label: "Miércoles", abbr: "MIÉ", jsDay: 3 },
+        { key: "jueves", label: "Jueves", abbr: "JUE", jsDay: 4 },
+        { key: "viernes", label: "Viernes", abbr: "VIE", jsDay: 5 },
+        { key: "sabado", label: "Sábado", abbr: "SÁB", jsDay: 6 },
+        { key: "domingo", label: "Domingo", abbr: "DOM", jsDay: 0 }
+      ];
+
+      const DEFAULT_ROUTINE = {
+        lunes: null,
+        martes: {
+          type: "Potencia / Fuerza",
+          name: "Piernas + Potencia + Core + Cardio Base",
+          goal: "Desarrollar fuerza de piernas, potencia, estabilidad unilateral y core para Kickboxing.",
+          duration: "65–75 min",
+          warmupTitle: "Calentamiento (8–10 min)",
+          warmup: [
+            "Movilidad de tobillo contra pared: 10 reps por lado.",
+            "Movilidad de cadera 90/90: 8 reps por lado.",
+            "Puente de glúteo: 15 repeticiones.",
+            "2 series de aproximación del primer ejercicio de fuerza."
+          ],
+          exercises: [
+            { slot: "m1", order: "1", exerciseId: "broad-jump", variants: ["broad-jump", "box-jump"], sets: "4 × 4", intensity: "Máxima explosividad, sin acumular fatiga", rest: "90 s", restSec: 90, note: "Reiniciar cada salto, sin rebotes." },
+            { slot: "m2", order: "2", exerciseId: "barbell-back-squat", variants: ["barbell-back-squat", "goblet-squat"], sets: "4 × 5–6", intensity: "RIR 2–3", rest: "2,5–3 min", restSec: 165, note: "Descenso controlado 2–3 s y subida explosiva. Alternativa inicial: Goblet Squat pesada." },
+            { slot: "m3", order: "3", exerciseId: "romanian-deadlift", sets: "3 × 6–8", intensity: "RIR 2–3", rest: "2 min", restSec: 120, note: "Bisagra de cadera controlada para isquios y glúteos." },
+            { slot: "m4", order: "4", exerciseId: "bulgarian-split-squat", sets: "3 × 6–8 / pierna", intensity: "RIR 2", rest: "90 s", restSec: 90, note: "Fuerza unilateral, estabilidad de cadera y equilibrio." },
+            { slot: "m5", order: "5", exerciseId: "standing-calf-raise", sets: "3 × 10–12", intensity: "RIR 1–2", rest: "60 s", restSec: 60, note: "Controlar el recorrido con pausa de 1 s en la posición indicada.", observation: "Observación: definir si la pausa de 1 s será abajo (estiramiento) o arriba (contracción)." },
+            { slot: "m6", order: "6", exerciseId: "cable-pallof-press", sets: "3 × 10 / lado", intensity: "Pausa 1 s extendido", rest: "60 s", restSec: 60, note: "Estabilidad antirotacional del core." },
+            { slot: "m7", order: "7", exerciseId: "rkc-plank", sets: "3 × 30–40 s", intensity: "Tensión máxima", rest: "45 s", restSec: 45, note: "Tensión abdominal y estabilidad central." }
+          ],
+          cardio: { title: "Cardio final", text: "Trote muy suave en cinta o caminata rápida inclinada · 15–20 min · Ritmo conversacional · Base aeróbica." }
+        },
+        miercoles: null,
+        jueves: {
+          type: "Fuerza / Hipertrofia",
+          name: "Tren Superior + Core",
+          goal: "Fuerza y masa muscular del tren superior manteniendo fatiga controlada para el sparring del viernes.",
+          duration: "60–70 min",
+          warmupTitle: "Calentamiento (8 min)",
+          warmup: [
+            "Rotaciones de hombros con banda o disco ligero.",
+            "Movilidad de hombros con palo o banda.",
+            "Retracciones escapulares.",
+            "2 series de aproximación del press banca."
+          ],
+          exercises: [
+            { slot: "j1", order: "1", exerciseId: "landmine-press", sets: "4 × 5 / brazo", intensity: "Máxima velocidad técnica", rest: "90 s", restSec: 90, note: "Fuerza y potencia de empuje diagonal." },
+            { slot: "j2", order: "2", exerciseId: "barbell-bench-press", sets: "3 × 5", intensity: "RIR 2", rest: "2,5 min", restSec: 150, note: "Mantener y desarrollar fuerza de empuje." },
+            { slot: "j3", order: "3", exerciseId: "pull-up", sets: "4 × 6–8", intensity: "RIR 1–2", rest: "2 min", restSec: 120, note: "Fuerza relativa de tracción." },
+            { slot: "j4", order: "4", exerciseId: "chest-supported-row", variants: ["chest-supported-row", "pendlay-row"], sets: "3 × 8", intensity: "RIR 1–2", rest: "2 min", restSec: 120, note: "Espalda media y deltoides posterior." },
+            { slot: "j5", order: "5", exerciseId: "dumbbell-incline-press", sets: "2 × 8–10", intensity: "RIR 2", rest: "90 s", restSec: 90, note: "Hipertrofia de pectoral superior." },
+            { slot: "j6", order: "6", isSuperset: true, items: [{ id: "dumbbell-lateral-raise", sets: "3 × 12–15", lbl: "6A" }, { id: "face-pull", sets: "3 × 15", lbl: "6B" }], intensity: "RIR 1–2", rest: "60 s entre rondas", restSec: 60, note: "Desarrollo y resistencia de hombros + musculatura posterior." },
+            { slot: "j7", order: "7", exerciseId: "hanging-leg-raise", sets: "3 × 10–12", intensity: "RIR 1–2", rest: "60 s", restSec: 60, note: "Ejecución sin balanceo." },
+            { slot: "j8", order: "8", exerciseId: "isometric-neck-holds", sets: "2 × 15 s / dirección", intensity: "Tensión moderada, sin dolor", rest: "45 s", restSec: 45, note: "Frente, atrás, derecha e izquierda.", safety: "Omitir si hay molestias cervicales. No utilizar como protección contra conmociones ni sustituir medidas de seguridad en deportes de contacto." }
+          ],
+          cardio: null
+        },
+        viernes: null,
+        sabado: null,
+        domingo: null
+      };
+
+      /* ======================================================================
+         5. ESTADO LOCAL LIGERO (preferencias, variantes y checklist)
+         ====================================================================== */
+      const KEY = "fightlab_v2_state";
+      const safeClone = (obj) => JSON.parse(JSON.stringify(obj));
+      const storageGet = () => {
+        try { return window.localStorage ? window.localStorage.getItem(KEY) : null; } catch { return null; }
+      };
+      const storageSet = (val) => {
+        try { if (window.localStorage) window.localStorage.setItem(KEY, val); } catch {}
+      };
+      const load = () => {
+        try {
+          const r = JSON.parse(storageGet() || "null");
+          if (r && r.routine) return r;
+        } catch {}
+        return { routine: safeClone(DEFAULT_ROUTINE), variants: {}, done: {}, warmups: {}, cardio: {} };
+      };
+      let state = load();
+      const save = () => { try { storageSet(JSON.stringify(state)); } catch {} };
+
+      function showDlg(dlg) {
+        if (!dlg) return;
+        try {
+          if (typeof dlg.showModal === "function") {
+            if (!dlg.open) dlg.showModal();
+            return;
+          }
+        } catch {}
+        dlg.setAttribute("open", "");
+        dlg.classList.add("is-fallback-open");
+      }
+
+      function hideDlg(dlg, returnVal = "") {
+        if (!dlg) return;
+        try {
+          if (typeof dlg.close === "function" && dlg.open) {
+            dlg.close(returnVal);
+            return;
+          }
+        } catch {}
+        dlg.returnValue = returnVal;
+        dlg.removeAttribute("open");
+        dlg.classList.remove("is-fallback-open");
+        dlg.dispatchEvent(new Event("close"));
+      }
+
+      let view = "home";
+      let activeDay = "martes";
+      let libQuery = "";
+      let libGroup = "all";
+      let libCat = "all";
+
+      const getEx = (id) => EXERCISES.find((e) => e.id === id);
+      const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const todayKey = () => (DAYS.find((d) => d.jsDay === new Date().getDay()) || DAYS[0]).key;
+      const featuredDay = () => {
+        const tk = todayKey();
+        if (state.routine[tk]) return { day: DAYS.find((d) => d.key === tk), today: true };
+        const i = DAYS.findIndex((d) => d.key === tk);
+        for (let k = 1; k <= 7; k++) {
+          const c = DAYS[(i + k) % 7];
+          if (state.routine[c.key]) return { day: c, today: false };
+        }
+        return null;
+      };
+
+      function dayProgress(dayKey) {
+        const plan = state.routine[dayKey];
+        if (!plan) return { pct: 0, done: 0, total: 0 };
+        let total = (plan.warmup?.length || 0) + (plan.exercises?.length || 0) + (plan.cardio ? 1 : 0);
+        let done = 0;
+        (plan.warmup || []).forEach((_, idx) => { if (state.warmups[`${dayKey}:${idx}`]) done++; });
+        (plan.exercises || []).forEach((s) => { if (state.done[s.slot]) done++; });
+        if (plan.cardio && state.cardio[dayKey]) done++;
+        return { pct: total ? Math.round((done / total) * 100) : 0, done, total };
+      }
+
+      /* ======================================================================
+         6. TEMPORIZADOR COMPACTO (Web Audio API)
+         ====================================================================== */
+      const timer = { total: 90, left: 90, run: false, id: null };
+      let actx = null;
+      const fmtSec = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      function beep() {
+        try {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (!C) return;
+          if (!actx) actx = new C();
+          const t = actx.currentTime;
+          [0, 0.16].forEach((off) => {
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.frequency.value = off === 0 ? 740 : 980;
+            g.gain.setValueAtTime(0.001, t + off);
+            g.gain.exponentialRampToValueAtTime(0.15, t + off + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.12);
+            o.connect(g); g.connect(actx.destination);
+            o.start(t + off); o.stop(t + off + 0.13);
+          });
+        } catch {}
+      }
+      function paintTimer() {
+        const val = document.getElementById("timer-display");
+        val.textContent = fmtSec(timer.left);
+        val.classList.toggle("is-running", timer.run);
+        document.getElementById("timer-toggle").textContent = timer.run ? "Pausar" : "Iniciar";
+        document.getElementById("timer-lbl").textContent = timer.left === 0 ? "Listo" : (timer.run ? "En curso" : "Descanso");
+        document.getElementById("timer-bar").style.width = `${timer.total ? ((timer.total - timer.left) / timer.total) * 100 : 0}%`;
+        document.getElementById("timer-fab").classList.toggle("is-done", timer.left === 0);
+      }
+      function startTimer(sec = null) {
+        if (sec) { clearInterval(timer.id); timer.run = false; timer.total = sec; timer.left = sec; }
+        else if (timer.left <= 0) timer.left = timer.total;
+        if (timer.run) return;
+        timer.run = true;
+        timer.id = setInterval(() => {
+          timer.left--;
+          if (timer.left <= 0) {
+            timer.left = 0; clearInterval(timer.id); timer.run = false;
+            beep(); toast("Descanso finalizado.");
+          }
+          paintTimer();
+        }, 1000);
+        paintTimer();
+      }
+      function toast(msg) {
+        const h = document.getElementById("toast-host");
+        const el = document.createElement("div");
+        el.className = "toast"; el.textContent = msg; h.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+
+      /* ======================================================================
+         7. VISTAS
+         ====================================================================== */
+      function nav(next, dayKey = null) {
+        if (dayKey) activeDay = dayKey;
+        view = next;
+        document.querySelectorAll("[data-nav]").forEach((b) => {
+          const target = next === "session" ? "routine" : next;
+          if (b.dataset.nav === target) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        });
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function render() {
+        const main = document.getElementById("main-content");
+        if (view === "home") main.innerHTML = renderHome();
+        else if (view === "routine") main.innerHTML = renderRoutine();
+        else if (view === "session") main.innerHTML = renderSession(activeDay);
+        else if (view === "library") main.innerHTML = renderLibrary();
+        main.classList.remove("view-anim");
+        void main.offsetWidth;
+        main.classList.add("view-anim");
+      }
+
+      function renderHome() {
+        const feat = featuredDay();
+        const dateStr = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+        return `
+          <div class="page-head">
+            <div>
+              <p class="eyebrow muted" style="text-transform:capitalize;">${esc(dateStr)}</p>
+              <h1>FIGHTLAB</h1>
+              <p class="sub">Guía visual de técnica, variantes y preparación física para Kickboxing.</p>
+            </div>
+          </div>
+
+          ${feat ? `
+            <section class="hero-card">
+              <div>
+                <p class="eyebrow">${feat.today ? "Hoy toca" : "Próxima sesión"} · ${feat.day.label}</p>
+                <h2 style="font-size:clamp(21px,3.2vw,27px); letter-spacing:-0.025em;">${esc(state.routine[feat.day.key].name)}</h2>
+                <p class="sub">${esc(state.routine[feat.day.key].goal)}</p>
+              </div>
+              <div class="hero-meta">
+                <span>${I.clock} ${esc(state.routine[feat.day.key].duration)}</span>
+                <span>${I.layers} ${state.routine[feat.day.key].exercises?.length || 0} bloques</span>
+              </div>
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" data-open-day="${feat.day.key}">
+                  <span>Ver guía de sesión</span>${I.arrowR}
+                </button>
+                <button type="button" class="btn" data-nav="library">Explorar ejercicios</button>
+              </div>
+            </section>
+          ` : ""}
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Tu semana</h2>
+              <button type="button" class="btn btn-sm btn-ghost" data-nav="routine">Ver detalle</button>
+            </div>
+            <div class="week-strip">
+              ${DAYS.map((d) => {
+                const plan = state.routine[d.key];
+                const p = dayProgress(d.key);
+                const cls = ["day-chip", d.key === todayKey() ? "is-today" : "", plan ? "is-planned" : "", p.pct === 100 && plan ? "is-done" : ""].filter(Boolean).join(" ");
+                return `
+                  <button type="button" class="${cls}" ${plan ? `data-open-day="${d.key}"` : `data-plan="${d.key}"`}>
+                    <span class="day-chip-abbr">${d.abbr}</span>
+                    <span class="day-chip-dot" aria-hidden="true"></span>
+                    <span class="day-chip-label">${plan ? esc(plan.type.split("/")[0].trim()) : "Libre"}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Acceso rápido</h2>
+            <div class="quick-grid">
+              <button type="button" class="quick-card" data-open-day="martes">
+                <span class="pill pill-accent">Martes</span>
+                <h3>Piernas + Potencia + Core + Cardio</h3>
+                <span style="font-size:12.5px; color:var(--text-muted);">7 bloques · Broad/Box Jump, Squat, RDL, Búlgara, Gemelos, Pallof, RKC</span>
+              </button>
+              <button type="button" class="quick-card" data-open-day="jueves">
+                <span class="pill pill-accent">Jueves</span>
+                <h3>Tren Superior + Core</h3>
+                <span style="font-size:12.5px; color:var(--text-muted);">8 bloques · Landmine, Banca, Dominadas, Remo, Inclinado, Superserie, Abdomen, Cuello</span>
+              </button>
+            </div>
+          </section>
+          ${renderAttribution()}
+        `;
+      }
+
+      function renderRoutine() {
+        return `
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Planificación</p>
+              <h1>Rutina semanal</h1>
+              <p class="sub">Martes y Jueves exactos. Los demás días quedan libres para añadir Kickboxing, sparring o recuperación.</p>
+            </div>
+          </div>
+          <div class="routine-list">
+            ${DAYS.map((d) => {
+              const plan = state.routine[d.key];
+              if (!plan) {
+                return `
+                  <div class="day-row is-empty">
+                    <span class="day-row-name" style="color:var(--text-muted);">${d.label}</span>
+                    <span style="font-size:13px; color:var(--text-dim);">Pendiente de planificación</span>
+                    <button type="button" class="btn btn-sm" data-plan="${d.key}">${I.plus}<span>Añadir</span></button>
+                  </div>
+                `;
+              }
+              const p = dayProgress(d.key);
+              return `
+                <article class="day-row">
+                  <div>
+                    <div class="day-row-name">${d.label}</div>
+                    ${p.pct > 0 ? `<span class="pill pill-accent" style="margin-top:6px;">${p.pct}%</span>` : ""}
+                  </div>
+                  <div>
+                    <h2>${esc(plan.name)}</h2>
+                    <p class="sub" style="margin-top:4px; font-size:13px;">${esc(plan.goal)}</p>
+                    <div class="hero-meta" style="margin-top:8px; font-size:12px;">
+                      <span>${I.clock} ${esc(plan.duration)}</span>
+                      <span>${I.layers} ${plan.exercises?.length ? `${plan.exercises.length} ejercicios` : esc(plan.type)}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    ${plan.custom ? `<button type="button" class="btn btn-sm btn-ghost btn-icon" data-del-day="${d.key}" aria-label="Eliminar ${d.label}">${I.trash}</button>` : ""}
+                    <button type="button" class="btn btn-sm btn-primary" data-open-day="${d.key}">Abrir ${I.arrowR}</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+          ${renderAttribution()}
+        `;
+      }
+
+      function renderSession(dayKey) {
+        const day = DAYS.find((d) => d.key === dayKey);
+        const plan = state.routine[dayKey];
+        if (!plan) return renderRoutine();
+        const p = dayProgress(dayKey);
+
+        return `
+          <div class="session-bar">
+            <div class="session-bar-row">
+              <button type="button" class="btn btn-sm btn-ghost" data-nav="routine">${I.arrowL}<span>Rutina</span></button>
+              <strong style="font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${day.label} · ${esc(plan.type)}</strong>
+              <span class="mono" style="font-size:12px; color:var(--accent); font-weight:600;" id="session-pct">${p.pct}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="session-fill" style="width:${p.pct}%;"></div></div>
+          </div>
+
+          <div>
+            <p class="eyebrow">${day.label} · ${esc(plan.duration)}</p>
+            <h1>${esc(plan.name)}</h1>
+            <p class="sub">${esc(plan.goal)}</p>
+          </div>
+
+          ${plan.warmup?.length ? `
+            <section class="card" style="margin-top:18px;">
+              <h2>${esc(plan.warmupTitle || "Calentamiento")}</h2>
+              <ul class="checklist">
+                ${plan.warmup.map((w, i) => {
+                  const k = `${dayKey}:${i}`;
+                  const ok = Boolean(state.warmups[k]);
+                  return `<li><label class="check-row ${ok ? "is-done" : ""}"><input type="checkbox" data-warmup="${k}" ${ok ? "checked" : ""}><span style="font-size:13.5px;">${esc(w)}</span></label></li>`;
+                }).join("")}
+              </ul>
+            </section>
+          ` : ""}
+
+          <div class="ex-list">
+            ${(plan.exercises || []).map((slot) => renderSlot(slot)).join("")}
+          </div>
+
+          ${plan.cardio ? `
+            <section class="card" style="margin-top:18px;">
+              <h2>${esc(plan.cardio.title)}</h2>
+              <p class="sub">${esc(plan.cardio.text)}</p>
+              <label class="check-row ${state.cardio[dayKey] ? "is-done" : ""}" style="margin-top:12px;">
+                <input type="checkbox" data-cardio="${dayKey}" ${state.cardio[dayKey] ? "checked" : ""}>
+                <span style="font-size:13.5px;">Cardio completado</span>
+              </label>
+            </section>
+          ` : ""}
+
+          ${renderAttribution()}
+        `;
+      }
+
+      function renderSlot(slot) {
+        if (slot.isSuperset) {
+          const isDone = Boolean(state.done[slot.slot]);
+          return `
+            <article class="ex-card ${isDone ? "is-done" : ""}" style="padding:18px 20px;">
+              <div class="ex-top-row">
+                <div>
+                  <span class="ex-num">${slot.order}</span>
+                  <span class="pill pill-accent" style="margin-left:6px;">Superserie</span>
+                  <h2 style="margin-top:8px;">Dumbbell Lateral Raise + Face Pull</h2>
+                </div>
+                <button type="button" class="btn btn-sm ${isDone ? "btn-primary" : ""}" data-done="${slot.slot}">${I.check}<span>${isDone ? "Hecho" : "Marcar"}</span></button>
+              </div>
+              <div class="spec-row" style="margin-top:10px;">
+                <span class="spec"><span>Intensidad:</span>${esc(slot.intensity)}</span>
+                <span class="spec"><span>Descanso:</span>${esc(slot.rest)}</span>
+              </div>
+              <div class="variant-grid" style="margin-top:14px;">
+                ${slot.items.map((it) => {
+                  const ex = getEx(it.id);
+                  return `
+                    <button type="button" class="variant-card is-clickable" data-open-ex="${it.id}" style="padding:0; overflow:hidden; text-align:left;">
+                      <div style="aspect-ratio:16/9; background:#060708; position:relative; overflow:hidden;">
+                        <img src="${esc(ex.video?.poster || ex.photos[0]?.src)}" alt="${esc(ex.nameEs)}" loading="lazy" style="width:100%; height:100%; object-fit:cover;">
+                        <span class="media-badge">${I.play} Video 3D</span>
+                      </div>
+                      <div style="padding:12px;">
+                        <strong style="display:block;">${it.lbl} · ${esc(ex.nameEn)}</strong>
+                        <span>${esc(ex.nameEs)} · ${esc(it.sets)}</span>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div class="ex-actions" style="margin-top:12px;">
+                <button type="button" class="btn btn-sm" data-rest="${slot.restSec}">${I.timer}<span>Descansar ${esc(slot.rest)}</span></button>
+              </div>
+            </article>
+          `;
+        }
+
+        const activeId = slot.variants ? (state.variants[slot.slot] || slot.exerciseId) : slot.exerciseId;
+        const ex = getEx(activeId);
+        const isDone = Boolean(state.done[slot.slot]);
+        const thumb = ex.video?.poster || ex.photos?.[0]?.src || "";
+
+        return `
+          <article class="ex-card ${isDone ? "is-done" : ""}">
+            <div class="ex-card-grid">
+              <div class="ex-media-col" data-open-ex="${activeId}" role="button" tabindex="0" aria-label="Ver video y técnica de ${esc(ex.nameEn)}">
+                ${thumb ? `<img src="${esc(thumb)}" alt="${esc(ex.nameEs)}" loading="lazy">` : ""}
+                <span class="media-badge">${ex.video ? `${I.play} Ver video 3D` : `${I.photo} ${ex.photos.length} fotos`}</span>
+              </div>
+              <div class="ex-info-col">
+                <div class="ex-top-row">
+                  <div style="min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="ex-num">${slot.order}</span>
+                      <span class="pill">${esc(ex.group)}</span>
+                      <span class="pill">${esc(ex.category)}</span>
+                    </div>
+                    <h2 class="ex-title">${esc(ex.nameEn)}</h2>
+                    <div class="ex-sub">${esc(ex.nameEs)}</div>
+                  </div>
+                  <button type="button" class="btn btn-sm ${isDone ? "btn-primary" : ""}" data-done="${slot.slot}" aria-pressed="${isDone}">
+                    ${I.check}<span>${isDone ? "Hecho" : "Listo"}</span>
+                  </button>
+                </div>
+
+                ${slot.variants ? `
+                  <div class="segmented" role="group" aria-label="Cambiar variante">
+                    ${slot.variants.map((vid) => {
+                      const vex = getEx(vid);
+                      return `<button type="button" data-variant-slot="${slot.slot}" data-variant-id="${vid}" aria-pressed="${activeId === vid}">${esc(vex.nameEn)}</button>`;
+                    }).join("")}
+                  </div>
+                ` : ""}
+
+                <div class="spec-row">
+                  <span class="spec"><span>Series:</span>${esc(slot.sets)}</span>
+                  <span class="spec"><span>Intensidad:</span>${esc(slot.intensity)}</span>
+                  <span class="spec"><span>Descanso:</span>${esc(slot.rest)}</span>
+                </div>
+
+                <p class="ex-note">${esc(slot.note)}</p>
+
+                ${slot.observation ? `<div class="alert alert-warn">${I.info}<span>${esc(slot.observation)}</span></div>` : ""}
+                ${slot.safety ? `<div class="alert alert-danger">${I.alert}<span>${esc(slot.safety)}</span></div>` : ""}
+
+                <div class="ex-actions">
+                  <button type="button" class="btn btn-sm btn-primary" data-open-ex="${activeId}">${I.play}<span>Técnica y variantes</span></button>
+                  <button type="button" class="btn btn-sm" data-rest="${slot.restSec}">${I.timer}<span>${esc(slot.rest)}</span></button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderLibrary() {
+        const groups = ["all", ...new Set(EXERCISES.map((e) => e.group))];
+        const cats = ["all", ...new Set(EXERCISES.map((e) => e.category))];
+        const list = filterLib();
+        return `
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Biblioteca visual</p>
+              <h1>Ejercicios y variantes</h1>
+              <p class="sub">${EXERCISES.length} ejercicios con video 3D integrado (sin YouTube), técnica paso a paso y transferencia a Kickboxing.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input id="lib-search" class="input" type="search" placeholder="Buscar por nombre o músculo..." value="${esc(libQuery)}" aria-label="Buscar ejercicio">
+            <select id="lib-group" class="select" aria-label="Filtrar por grupo muscular">
+              ${groups.map((g) => `<option value="${esc(g)}" ${libGroup === g ? "selected" : ""}>${g === "all" ? "Todos los grupos" : esc(g)}</option>`).join("")}
+            </select>
+            <select id="lib-cat" class="select" aria-label="Filtrar por tipo">
+              ${cats.map((c) => `<option value="${esc(c)}" ${libCat === c ? "selected" : ""}>${c === "all" ? "Todos los tipos" : esc(c)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div id="lib-results" class="lib-grid">${renderLibCards(list)}</div>
+          ${renderAttribution()}
+        `;
+      }
+
+      function filterLib() {
+        const q = libQuery.trim().toLowerCase();
+        return EXERCISES.filter((e) => {
+          const mq = !q || e.nameEn.toLowerCase().includes(q) || e.nameEs.toLowerCase().includes(q) || e.group.toLowerCase().includes(q);
+          const mg = libGroup === "all" || e.group === libGroup;
+          const mc = libCat === "all" || e.category === libCat;
+          return mq && mg && mc;
+        });
+      }
+
+      function renderLibCards(list) {
+        if (!list.length) return `<p class="sub">No hay resultados con esos filtros.</p>`;
+        return list.map((e) => `
+          <button type="button" class="lib-card" data-open-ex="${e.id}">
+            <div class="lib-media">
+              <img src="${esc(e.video?.poster || e.photos[0]?.src)}" alt="${esc(e.nameEs)}" loading="lazy">
+              <span class="media-badge">${e.video ? `${I.play} Video 3D` : `${I.photo} ${e.photos.length} fotos`}</span>
+            </div>
+            <div class="lib-body">
+              <div class="tag-row">
+                <span class="pill">${esc(e.group)}</span>
+                <span class="pill pill-accent">${esc(e.category)}</span>
+              </div>
+              <h2>${esc(e.nameEn)}</h2>
+              <p class="sub">${esc(e.nameEs)}</p>
+              <span style="font-size:11.5px; color:var(--text-dim); margin-top:4px;">${esc(e.muscles.primary.join(" · "))}</span>
+            </div>
+          </button>
+        `).join("");
+      }
+
+      function renderAttribution() {
+        return `
+          <footer class="attribution">
+            Los videos 3D se reproducen en streaming directo desde <span class="mono">previews.movekit.com</span> (previews de evaluación con marca de agua de MoveKit, sin ocupar espacio en tu PC) y las fotografías de referencia desde <span class="mono">free-exercise-db</span> (GitHub).
+          </footer>
+        `;
+      }
+
+      /* ======================================================================
+         8. FICHA TÉCNICA CON VIDEO MP4 NATIVO INTEGRADO
+         ====================================================================== */
+      function openExercise(id) {
+        const ex = getEx(id);
+        if (!ex) return;
+        document.getElementById("ex-dlg-tags").innerHTML = `
+          <span class="pill">${esc(ex.group)}</span>
+          <span class="pill pill-accent">${esc(ex.category)}</span>
+          <span class="pill">${esc(ex.pattern)}</span>
+        `;
+        document.getElementById("ex-dlg-title").textContent = ex.nameEn;
+        document.getElementById("ex-dlg-sub").textContent = ex.nameEs;
+
+        const videoBlock = ex.video ? `
+          <div class="player-shell">
+            <video id="active-ex-video" src="${esc(ex.video.mp4)}" poster="${esc(ex.video.poster)}" controls loop muted playsinline webkit-playsinline preload="metadata" aria-label="Video demostrativo de ${esc(ex.nameEs)}"></video>
+            <div class="player-bar">
+              <span>${esc(ex.video.source)} · MP4 directo (sin YouTube)</span>
+              <div class="speed-group" role="group" aria-label="Velocidad de reproducción">
+                <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">0.5×</button>
+                <button type="button" class="speed-btn" data-speed="0.75" aria-pressed="false">0.75×</button>
+                <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1×</button>
+              </div>
+            </div>
+          </div>
+        ` : "";
+
+        const photosBlock = ex.photos?.length ? `
+          <div>
+            <h3 style="font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-dim); margin-bottom:8px;">Referencias visuales</h3>
+            <div class="photo-grid">
+              ${ex.photos.map((ph) => `
+                <figure class="photo-card">
+                  <img src="${esc(ph.src)}" alt="${esc(ex.nameEs)} — ${esc(ph.label)}" loading="lazy">
+                  <figcaption>${esc(ph.label)}</figcaption>
+                </figure>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const variantsBlock = ex.variants?.length ? `
+          <div>
+            <h3 style="font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-dim); margin-bottom:8px;">Variantes y alternativas</h3>
+            <div class="variant-grid">
+              ${ex.variants.map((v) => v.id ? `
+                <button type="button" class="variant-card is-clickable" data-open-ex="${v.id}" style="text-align:left;">
+                  <strong>${esc(v.name)} →</strong>
+                  <span>${esc(v.diff)}</span>
+                </button>
+              ` : `
+                <div class="variant-card">
+                  <strong>${esc(v.name)}</strong>
+                  <span>${esc(v.diff)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        document.getElementById("ex-dlg-body").innerHTML = `
+          ${ex.safety ? `<div class="alert alert-danger">${I.alert}<span><strong>Advertencia:</strong> ${esc(ex.safety)}</span></div>` : ""}
+          ${ex.observation ? `<div class="alert alert-warn">${I.info}<span>${esc(ex.observation)}</span></div>` : ""}
+          ${videoBlock}
+          ${photosBlock}
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>Posición inicial</h3>
+              <p>${esc(ex.execution.start)}</p>
+              <h3 style="margin-top:14px;">Respiración</h3>
+              <p>${esc(ex.execution.breathing)}</p>
+            </div>
+            <div class="info-box">
+              <h3>Ejecución paso a paso</h3>
+              <ol>${ex.execution.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>Errores frecuentes</h3>
+              <ul>${ex.execution.mistakes.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+            </div>
+            <div class="info-box">
+              <h3>Consejos clave</h3>
+              <ul>${ex.execution.cues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div class="info-box">
+              <h3>Músculos trabajados</h3>
+              <div class="tag-row" style="margin-bottom:8px;">
+                ${ex.muscles.primary.map((m) => `<span class="pill pill-accent">${esc(m)}</span>`).join("")}
+              </div>
+              <div class="tag-row">
+                ${ex.muscles.secondary.map((m) => `<span class="pill">${esc(m)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="info-box">
+              <h3>Transferencia a Kickboxing</h3>
+              <p>${esc(ex.kickboxing)}</p>
+            </div>
+          </div>
+          ${variantsBlock}
+        `;
+
+        const dlg = document.getElementById("exercise-dialog");
+        showDlg(dlg);
+        dlg.scrollTop = 0;
+        const vid = document.getElementById("active-ex-video");
+        if (vid) vid.play().catch(() => {});
+      }
+
+      /* ======================================================================
+         9. EVENTOS
+         ====================================================================== */
+      document.addEventListener("click", async (e) => {
+        const t = e.target;
+
+        const navBtn = t.closest("[data-nav]");
+        if (navBtn) { nav(navBtn.dataset.nav); return; }
+
+        const openDay = t.closest("[data-open-day]");
+        if (openDay) { nav("session", openDay.dataset.openDay); return; }
+
+        const openEx = t.closest("[data-open-ex]");
+        if (openEx) { openExercise(openEx.dataset.openEx); return; }
+
+        const speedBtn = t.closest("[data-speed]");
+        if (speedBtn) {
+          const v = document.getElementById("active-ex-video");
+          if (v) v.playbackRate = Number(speedBtn.dataset.speed);
+          document.querySelectorAll(".speed-btn").forEach((b) => b.setAttribute("aria-pressed", String(b === speedBtn)));
+          return;
+        }
+
+        const varBtn = t.closest("[data-variant-slot]");
+        if (varBtn) {
+          state.variants[varBtn.dataset.variantSlot] = varBtn.dataset.variantId;
+          save(); render(); return;
+        }
+
+        const doneBtn = t.closest("[data-done]");
+        if (doneBtn) {
+          const k = doneBtn.dataset.done;
+          state.done[k] = !state.done[k];
+          save(); render(); return;
+        }
+
+        const restBtn = t.closest("[data-rest]");
+        if (restBtn) {
+          const s = Number(restBtn.dataset.rest) || 90;
+          startTimer(s); toast(`Descanso: ${fmtSec(s)}`); return;
+        }
+
+        const planBtn = t.closest("[data-plan]");
+        if (planBtn) {
+          const dk = planBtn.dataset.plan;
+          const d = DAYS.find((x) => x.key === dk);
+          document.getElementById("plan-form").reset();
+          document.getElementById("plan-day-key").value = dk;
+          document.getElementById("plan-duration").value = "60 min";
+          document.getElementById("plan-dlg-title").textContent = `Planificar ${d?.label || dk}`;
+          showDlg(document.getElementById("plan-dialog"));
+          return;
+        }
+
+        const delDay = t.closest("[data-del-day]");
+        if (delDay) {
+          const dk = delDay.dataset.delDay;
+          const dlg = document.getElementById("confirm-dialog");
+          document.getElementById("confirm-title").textContent = "Eliminar sesión";
+          document.getElementById("confirm-msg").textContent = `¿Dejar el ${dk} como pendiente de planificación?`;
+          dlg.returnValue = "";
+          dlg.addEventListener("close", function onClose() {
+            dlg.removeEventListener("close", onClose);
+            if (dlg.returnValue === "confirm") {
+              state.routine[dk] = null; save(); render(); toast("Sesión eliminada.");
+            }
+            dlg.returnValue = "";
+          });
+          dlg.showModal ? showDlg(dlg) : showDlg(dlg);
+          return;
+        }
+
+        const closeBtn = t.closest("[data-close]");
+        if (closeBtn) { hideDlg(document.getElementById(closeBtn.dataset.close)); return; }
+      });
+
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t.matches("[data-warmup]")) {
+          state.warmups[t.dataset.warmup] = t.checked;
+          t.closest(".check-row")?.classList.toggle("is-done", t.checked);
+          save();
+          const p = dayProgress(activeDay);
+          const el = document.getElementById("session-pct");
+          const fl = document.getElementById("session-fill");
+          if (el) el.textContent = `${p.pct}%`;
+          if (fl) fl.style.width = `${p.pct}%`;
+          return;
+        }
+        if (t.matches("[data-cardio]")) {
+          state.cardio[t.dataset.cardio] = t.checked;
+          t.closest(".check-row")?.classList.toggle("is-done", t.checked);
+          save();
+          const p = dayProgress(activeDay);
+          const el = document.getElementById("session-pct");
+          const fl = document.getElementById("session-fill");
+          if (el) el.textContent = `${p.pct}%`;
+          if (fl) fl.style.width = `${p.pct}%`;
+          return;
+        }
+        if (t.id === "lib-group") { libGroup = t.value; render(); }
+        if (t.id === "lib-cat") { libCat = t.value; render(); }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "lib-search") {
+          libQuery = e.target.value;
+          const r = document.getElementById("lib-results");
+          if (r) r.innerHTML = renderLibCards(filterLib());
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open-ex][role='button']")) {
+          e.preventDefault();
+          openExercise(e.target.dataset.openEx);
+        }
+      });
+
+      document.getElementById("plan-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dk = document.getElementById("plan-day-key").value;
+        state.routine[dk] = {
+          custom: true,
+          type: document.getElementById("plan-type").value,
+          name: document.getElementById("plan-name").value.trim(),
+          goal: document.getElementById("plan-goal").value.trim() || "Sesión personalizada.",
+          duration: document.getElementById("plan-duration").value.trim() || "60 min",
+          warmup: [],
+          exercises: [],
+          cardio: null
+        };
+        save();
+        hideDlg(document.getElementById("plan-dialog"));
+        render();
+        toast("Sesión añadida.");
+      });
+
+      // Pause video when closing modal
+      document.getElementById("exercise-dialog").addEventListener("close", (e) => {
+        e.target.returnValue = "";
+        const v = document.getElementById("active-ex-video");
+        if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
+      });
+
+      // Fallback light-dismiss for Safari
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach((d) => {
+          let down = false;
+          d.addEventListener("pointerdown", (e) => { down = outside(e, d); });
+          d.addEventListener("pointerup", (e) => { if (down && outside(e, d)) d.close(); });
+        });
+      }
+
+      // Timer buttons
+      document.getElementById("timer-toggle").addEventListener("click", () => {
+        if (timer.run) { clearInterval(timer.id); timer.run = false; paintTimer(); }
+        else startTimer();
+      });
+      document.getElementById("timer-reset").addEventListener("click", () => {
+        clearInterval(timer.id); timer.run = false; timer.left = timer.total; paintTimer();
+      });
+
+      // Boot
+      paintTimer();
+      render();
+    })();
+  </script>
+</body>
+</html>
